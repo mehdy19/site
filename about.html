@@ -1,227 +1,264 @@
 <!doctype html>
 <html lang="ar" dir="rtl" class="h-full">
- <head>
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>من نحن | Happy SST – شركة حلول رقمية جزائرية</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
   <style>
-    /* Base and typography */
-    html,body{height:100%;margin:0}
-    body{box-sizing:border-box;font-family:'Tajawal',sans-serif;background:#ffffff;color:#1f2937;}
-
-    /* Utilities */
-    .gradient-text{background:linear-gradient(135deg,#FF6600,#FF8533);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-    .glass-effect{background:rgba(255,255,255,0.8);backdrop-filter:blur(8px)}
-    .section-animate{opacity:0;transform:translateY(24px);transition:opacity .6s ease-out,transform .6s ease-out}
+    :root{--primary:#FF6600;--secondary:#FF8533;--bg:#FFFFFF;--text:#1F2937}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',sans-serif;box-sizing:border-box}
+    .gradient-text{background:linear-gradient(135deg,var(--primary),var(--secondary));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .glass{background:rgba(255,255,255,0.85);backdrop-filter:blur(8px)}
+    .card-hover{transition:transform .35s cubic-bezier(.175,.885,.32,1.275);}
+    .card-hover:hover{transform:translateY(-6px)}
+    .btn-primary{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:.6rem 1rem;border-radius:.5rem;border:0}
+    .section-animate{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
     .section-animate.visible{opacity:1;transform:translateY(0)}
-    .decorative-circle{position:absolute;border-radius:50%;background:linear-gradient(135deg,rgba(255,102,0,.08),rgba(255,102,0,.04))}
-    .btn-primary{background:linear-gradient(135deg,#FF6600,#FF8533);color:#fff;padding:.6rem 1rem;border-radius:.5rem;display:inline-block}
-
-    /* Responsive layout tweaks */
-    nav .logo{display:flex;align-items:center;gap:.5rem}
+    nav a{color:inherit;text-decoration:none}
+    /* Decorative circle */
+    .decorative-circle{position:absolute;border-radius:50%;background:linear-gradient(135deg,rgba(255,102,0,0.08),rgba(255,102,0,0.03))}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
   </style>
- </head>
- <body class="h-full overflow-x-hidden">
-  <div id="app" class="w-full h-full"> 
-   <!-- Navigation -->
-   <nav class="fixed top-0 left-0 right-0 z-50 glass-effect border-b border-gray-100">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-     <div class="flex items-center justify-between h-20">
-      <div class="logo"> 
-        <img src="https://i.ibb.co/rR3k1LyG/1.png" alt="Happy SST" class="w-14 h-14 object-contain" loading="lazy"> 
-        <span class="text-xl font-bold"><span class="text-[#FF6600]">Happy</span> <span class="text-gray-800">SST</span></span>
-      </div>
-      <div class="hidden lg:flex items-center gap-6">
-        <a href="/index.html" class="text-gray-600 hover:text-[#FF6600] font-medium">الرئيسية</a>
-        <a href="#about" class="text-gray-600 hover:text-[#FF6600] font-medium">من نحن</a>
-        <a href="#services" class="text-gray-600 hover:text-[#FF6600] font-medium">خدماتنا</a>
-      </div>
-      <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="قائمة الهاتف"> 
-        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-      </button>
-     </div>
-    </div>
-    <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100 shadow-lg">
-      <div class="px-4 py-4 space-y-3">
-        <a href="/index.html" class="block py-2 text-gray-600 hover:text-[#FF6600] font-medium">الرئيسية</a>
-        <a href="#about" class="block py-2 text-gray-600 hover:text-[#FF6600] font-medium">من نحن</a>
-        <a href="#services" class="block py-2 text-gray-600 hover:text-[#FF6600] font-medium">خدماتنا</a>
-      </div>
-    </div>
-   </nav>
-
-   <!-- Main content -->
-   <main class="pt-28"> 
-     <!-- About Section -->
-     <section id="about" class="py-16 sm:py-24 bg-white relative overflow-hidden">
-      <div class="decorative-circle w-48 h-48 sm:w-64 sm:h-64 -top-20 -right-20"></div>
+</head>
+<body class="h-full overflow-x-hidden">
+  <div id="app" class="w-full min-h-full">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-gray-100">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-       <div class="text-center mb-12 sm:mb-16 section-animate">
-        <span class="inline-block bg-orange-50 text-[#FF6600] px-4 py-2 rounded-full text-sm font-medium mb-4">من نحن</span>
-        <h2 id="about-title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">شركة <span class="gradient-text">Happy SST</span></h2>
-        <p class="text-base sm:text-lg lg:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">نحن شركة تقنية جزائرية طموحة نؤمن بقوة التحول الرقمي وببساطة الحلول. نقدم خدمات التحول الرقمي، تطوير التطبيقات، والبوتات الذكية لدعم الأعمال المحلية في ولاية غليزان وما بعدها.</p>
-       </div>
+        <div class="flex items-center justify-between h-20">
+          <div class="flex items-center gap-3">
+            <img src="https://i.ibb.co/rR3k1LyG/1.png" alt="Happy SST Logo" class="w-12 h-12 object-contain" loading="lazy" onerror="this.style.display='none'">
+            <span class="font-bold text-xl"><span style="color:var(--primary)">Happy</span> <span> SST</span></span>
+          </div>
+          <div class="hidden lg:flex items-center gap-8">
+            <a href="/index.html" class="font-medium hover:text-var(--primary)">الرئيسية</a>
+            <a href="#about" class="font-medium">من نحن</a>
+            <a href="#services" class="font-medium">خدماتنا</a>
+            <a href="#contact" class="font-medium">تواصل معنا</a>
+          </div>
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-md" aria-label="قائمة" title="قائمة"> 
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="lg:hidden hidden bg-white border-t border-gray-100">
+        <div class="px-4 py-4 space-y-3">
+          <a href="/index.html" class="block py-2">الرئيسية</a>
+          <a href="#about" class="block py-2">من نحن</a>
+          <a href="#services" class="block py-2">خدماتنا</a>
+          <a href="#contact" class="block py-2">تواصل معنا</a>
+        </div>
+      </div>
+    </nav>
 
-       <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
-        <div class="section-animate">
-          <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-3xl p-6 sm:p-8 lg:p-12">
-            <div class="grid grid-cols-2 gap-4 sm:gap-6">
-              <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
-                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-3">
-                  <!-- Icon -->
-                  <svg class="w-6 h-6 text-[#FF6600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+    <main class="pt-28">
+      <!-- About Section -->
+      <section id="about" class="py-16 bg-white relative overflow-hidden">
+        <div class="decorative-circle w-48 h-48 -top-20 -right-20"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12 section-animate">
+            <span class="inline-block bg-orange-50 text-[#FF6600] px-4 py-2 rounded-full text-sm font-medium">من نحن</span>
+            <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900 mt-4">شركة <span class="gradient-text">Happy SST</span></h2>
+            <p class="text-base sm:text-lg text-gray-600 max-w-3xl mx-auto mt-4 leading-relaxed">نحن شركة تقنية جزائرية متخصصة في التحول الرقمي وتطوير حلول مبتكرة تخدم الأفراد والمؤسسات، نؤمن بتقديم تجارب رقمية بسيطة وموثوقة.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-8 lg:gap-12 items-center">
+            <div class="section-animate">
+              <div class="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 sm:p-8">
+                <div class="grid grid-cols-2 gap-4">
+                  <div class="bg-white rounded-xl p-4 shadow card-hover">
+                    <h4 class="font-bold text-gray-800 mb-1">الابتكار</h4>
+                    <p class="text-gray-500 text-sm">حلول إبداعية لمشاكل يومية</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 shadow card-hover">
+                    <h4 class="font-bold text-gray-800 mb-1">التوفير</h4>
+                    <p class="text-gray-500 text-sm">وقت ومال أقل</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 shadow card-hover">
+                    <h4 class="font-bold text-gray-800 mb-1">الأمان</h4>
+                    <p class="text-gray-500 text-sm">حماية بياناتك أولويتنا</p>
+                  </div>
+                  <div class="bg-white rounded-xl p-4 shadow card-hover">
+                    <h4 class="font-bold text-gray-800 mb-1">الدعم</h4>
+                    <p class="text-gray-500 text-sm">فريق متخصص لخدمتك</p>
+                  </div>
                 </div>
-                <h4 class="font-bold text-gray-800 text-sm sm:text-base mb-1">الابتكار</h4>
-                <p class="text-gray-500 text-xs sm:text-sm">حلول إبداعية لمشاكل يومية</p>
               </div>
+            </div>
 
-              <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
-                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-3">
-                  <svg class="w-6 h-6 text-[#FF6600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.65 0-3 1.35-3 3 0 1.65 1.35 3 3 3s3-1.35 3-3c0-1.65-1.35-3-3-3z"></path></svg>
+            <div class="section-animate">
+              <div class="space-y-6">
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 mb-2">رؤيتنا</h3>
+                  <p class="text-gray-600 text-sm">أن نكون الشركة الرائدة في التحول الرقمي في ولاية غليزان وتقديم حلول قابلة للتوسع لجميع أنحاء الجزائر.</p>
                 </div>
-                <h4 class="font-bold text-gray-800 text-sm sm:text-base mb-1">التوفير</h4>
-                <p class="text-gray-500 text-xs sm:text-sm">وقت ومال أقل</p>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
-                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-3">
-                  <svg class="w-6 h-6 text-[#FF6600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path></svg>
+                <div>
+                  <h3 class="text-xl font-bold text-gray-900 mb-2">رسالتنا</h3>
+                  <p class="text-gray-600 text-sm">تقديم حلول تقنية مبتكرة وسهلة الاستخدام تُحدث فرقاً حقيقياً في حياة المستخدمين وتدعم نمو الشركات المحلية.</p>
                 </div>
-                <h4 class="font-bold text-gray-800 text-sm sm:text-base mb-1">الأمان</h4>
-                <p class="text-gray-500 text-xs sm:text-sm">حماية بياناتك أولويتنا</p>
-              </div>
-
-              <div class="bg-white rounded-2xl p-4 sm:p-6 shadow-lg">
-                <div class="w-12 h-12 bg-orange-100 rounded-xl flex items-center justify-center mb-3">
-                  <svg class="w-6 h-6 text-[#FF6600]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2"></path></svg>
-                </div>
-                <h4 class="font-bold text-gray-800 text-sm sm:text-base mb-1">الدعم</h4>
-                <p class="text-gray-500 text-xs sm:text-sm">فريق متخصص لخدمتك</p>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="section-animate">
-          <div class="space-y-6 sm:space-y-8">
-            <div>
-              <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 flex items-center gap-3"><span class="w-10 h-10 bg-[#FF6600] rounded-xl flex items-center justify-center text-white">V</span> رؤيتنا</h3>
-              <p class="text-gray-600 leading-relaxed text-sm sm:text-base">أن نكون الشركة الرائدة في التحول الرقمي في <strong>غليزان</strong> والمناطق المجاورة من خلال حلول بسيطة ومفيدة.</p>
+      <!-- Why Choose Us (simplified) -->
+      <section class="py-16 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12 section-animate">
+            <span class="inline-block bg-orange-50 text-[#FF6600] px-4 py-2 rounded-full text-sm font-medium">لماذا نحن؟</span>
+            <h2 class="text-3xl font-bold text-gray-900 mt-4">لماذا تختار <span class="gradient-text">Happy SST</span>؟</h2>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="text-center section-animate">
+              <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-xl flex items-center justify-center mb-4 shadow">
+                <span class="text-white font-bold">🚀</span>
+              </div>
+              <h3 class="font-bold">الابتكار</h3>
+              <p class="text-gray-600 text-sm">نبتكر حلولاً جديدة لمشاكل قديمة</p>
             </div>
-            <div>
-              <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-3 flex items-center gap-3"><span class="w-10 h-10 bg-[#FF6600] rounded-xl flex items-center justify-center text-white">M</span> رسالتنا</h3>
-              <p class="text-gray-600 leading-relaxed text-sm sm:text-base">تقديم حلول تقنية مبتكرة وسهلة الاستخدام تُحدث فرقاً حقيقياً في حياة المستخدمين والمؤسسات.</p>
+            <div class="text-center section-animate">
+              <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-xl flex items-center justify-center mb-4 shadow">
+                <span class="text-white font-bold">✔️</span>
+              </div>
+              <h3 class="font-bold">الجودة</h3>
+              <p class="text-gray-600 text-sm">نلتزم بأعلى معايير الجودة</p>
+            </div>
+            <div class="text-center section-animate">
+              <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-xl flex items-center justify-center mb-4 shadow">
+                <span class="text-white font-bold">🎯</span>
+              </div>
+              <h3 class="font-bold">تجربة المستخدم</h3>
+              <p class="text-gray-600 text-sm">نصمم للمستخدم أولاً</p>
+            </div>
+            <div class="text-center section-animate">
+              <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-xl flex items-center justify-center mb-4 shadow">
+                <span class="text-white font-bold">🤝</span>
+              </div>
+              <h3 class="font-bold">الثقة</h3>
+              <p class="text-gray-600 text-sm">نبني علاقات طويلة الأمد</p>
             </div>
           </div>
         </div>
-       </div>
-      </div>
-     </section>
+      </section>
 
-     <!-- Why Choose Us (short) -->
-     <section id="services" class="py-16 sm:py-24 bg-gradient-to-b from-gray-50 to-white">
+      <!-- Coverage Area (simplified) -->
+      <section class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center mb-12 section-animate">
+            <span class="inline-block bg-orange-50 text-[#FF6600] px-4 py-2 rounded-full text-sm font-medium">منطقة الخدمة</span>
+            <h2 class="text-3xl font-bold mt-4">نخدم <span class="gradient-text">غليزان</span> اليوم</h2>
+            <p class="text-gray-600 max-w-3xl mx-auto mt-4">نفخر بخدمة أهالي ولاية غليزان ونخطط للتوسع لتغطية ولايات أخرى في المستقبل القريب.</p>
+          </div>
+
+          <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
+            <div class="rounded-2xl p-8 text-white shadow-2xl bg-gradient-to-br from-[#FF6600] to-[#FF8533]">
+              <h3 class="text-2xl font-bold">ولاية غليزان</h3>
+              <p class="mt-3 text-white/90">نخدم حالياً جميع مناطق ولاية غليزان بأفضل الخدمات.</p>
+            </div>
+            <div class="rounded-2xl p-8 bg-gray-100 shadow">
+              <h3 class="text-2xl font-bold text-gray-800">ولايات أخرى</h3>
+              <p class="mt-3 text-gray-600">نعمل على التوسع قريباً، اشترك لتكون أول من يعرف.</p>
+              <div class="mt-4 bg-white p-4 rounded-xl border border-dashed border-gray-300">
+                <input type="email" placeholder="بريدك الإلكتروني" class="w-full px-4 py-2 rounded-lg border border-gray-300" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-gray-900 text-white pt-12 pb-6">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-       <div class="text-center mb-12 section-animate">
-        <span class="inline-block bg-orange-50 text-[#FF6600] px-4 py-2 rounded-full text-sm font-medium mb-4">لماذا نحن؟</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900">لماذا تختار <span class="gradient-text">Happy SST</span>؟</h2>
-       </div>
-       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-         <div class="text-center section-animate"> <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-2xl flex items-center justify-center mb-4 shadow-lg"> <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path></svg></div><h3 class="font-bold">الجودة</h3><p class="text-gray-600 text-sm">نلتزم بأعلى المعايير</p></div>
-         <div class="text-center section-animate"> <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-2xl flex items-center justify-center mb-4 shadow-lg"> <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.65 0-3 1.35-3 3"></path></svg></div><h3 class="font-bold">الابتكار</h3><p class="text-gray-600 text-sm">نبحث دائماً عن حلول جديدة</p></div>
-         <div class="text-center section-animate"> <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-2xl flex items-center justify-center mb-4 shadow-lg"> <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 016.364 0"></path></svg></div><h3 class="font-bold">تجربة المستخدم</h3><p class="text-gray-600 text-sm">تصميم يركز على المستخدم</p></div>
-         <div class="text-center section-animate"> <div class="w-16 h-16 mx-auto bg-gradient-to-br from-[#FF6600] to-[#FF8533] rounded-2xl flex items-center justify-center mb-4 shadow-lg"> <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4"></path></svg></div><h3 class="font-bold">الثقة</h3><p class="text-gray-600 text-sm">علاقات طويلة الأمد</p></div>
-       </div>
-      </div>
-     </section>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <img src="https://i.ibb.co/rR3k1LyG/1.png" alt="Happy SST Logo" class="w-12 h-12 object-contain" loading="lazy" onerror="this.style.display='none'">
+              <div>
+                <div class="font-bold text-xl"><span style="color:var(--primary)">Happy</span> SST</div>
+                <p class="text-gray-400 text-sm mt-2">شركة تقنية جزائرية في ولاية غليزان متخصصة في التحول الرقمي وتطوير الحلول التقنية.</p>
+              </div>
+            </div>
+            <div class="flex gap-3 mt-2">
+              <a href="https://www.facebook.com/happyeats.dz/" class="w-9 h-9 bg-gray-800 rounded flex items-center justify-center">FB</a>
+              <a href="https://www.instagram.com/happyeats.dz/" class="w-9 h-9 bg-gray-800 rounded flex items-center justify-center">IG</a>
+              <a href="https://t.me/HappyEats_Bot" class="w-9 h-9 bg-gray-800 rounded flex items-center justify-center">TG</a>
+            </div>
+          </div>
 
-     <!-- Coverage Area -->
-     <section class="py-16 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-       <div class="text-center mb-8 section-animate">
-         <h2 class="text-3xl font-bold">نخدم <span class="gradient-text">غليزان</span> اليوم</h2>
-         <p class="text-gray-600">نفخر بخدمة أهالي ولاية غليزان ونعمل للتوسع قريباً.</p>
-       </div>
-       <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-8">
-         <div class="rounded-3xl p-8 text-white bg-gradient-to-br from-[#FF6600] to-[#FF8533]"> <h3 class="text-2xl font-bold">ولاية غليزان</h3> <p class="mt-3 text-white/90">متوفر الآن في جميع المناطق.</p> </div>
-         <div class="rounded-3xl p-8 bg-gray-100"> <h3 class="text-2xl font-bold">ولايات أخرى</h3> <p class="mt-3">نعمل على التوسع، اشترك لإشعارات التغطية.</p>
-           <div class="mt-4 bg-white rounded-2xl p-4 border border-dashed border-gray-300"> <input type="email" placeholder="بريدك الإلكتروني" class="w-full px-4 py-2 rounded-lg border border-gray-200"> </div>
-         </div>
-       </div>
-      </div>
-     </section>
-   </main>
+          <div>
+            <h4 class="font-bold mb-4">روابط سريعة</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#home" class="text-gray-400">الرئيسية</a></li>
+              <li><a href="#about" class="text-gray-400">من نحن</a></li>
+              <li><a href="#services" class="text-gray-400">خدماتنا</a></li>
+              <li><a href="#contact" class="text-gray-400">تواصل معنا</a></li>
+            </ul>
+          </div>
 
-   <!-- Footer -->
-   <footer class="bg-gray-900 text-white pt-12 pb-6">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
-        <div>
-          <div class="flex items-center gap-3 mb-4"> <img src="https://i.ibb.co/rR3k1LyG/1.png" alt="Happy SST" class="w-14 h-14 object-contain"> <span class="text-xl font-bold"><span class="text-[#FF6600]">Happy</span> SST</span> </div>
-          <p class="text-gray-400 text-sm">شركة تقنية جزائرية في ولاية غليزان متخصصة في التحول الرقمي وتطوير الحلول.</p>
+          <div>
+            <h4 class="font-bold mb-4">خدماتنا</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>التحول الرقمي</li>
+              <li>تطوير التطبيقات</li>
+              <li>البوتات الذكية</li>
+              <li>الدعم الفني</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="font-bold mb-4">تواصل معنا</h4>
+            <ul class="space-y-2 text-sm text-gray-400">
+              <li>info@happysst.com</li>
+              <li>+213 XX XXX XXXX</li>
+              <li>ولاية غليزان، الجزائر</li>
+            </ul>
+          </div>
         </div>
-        <div>
-          <h4 class="font-bold mb-3">روابط سريعة</h4>
-          <ul class="space-y-2 text-gray-400 text-sm"><li><a href="/index.html">الرئيسية</a></li><li><a href="#about">من نحن</a></li><li><a href="#services">خدماتنا</a></li></ul>
-        </div>
-        <div>
-          <h4 class="font-bold mb-3">خدماتنا</h4>
-          <ul class="space-y-2 text-gray-400 text-sm"><li>التحول الرقمي</li><li>تطوير التطبيقات</li><li>بوتات ذكية</li></ul>
-        </div>
-        <div>
-          <h4 class="font-bold mb-3">تواصل معنا</h4>
-          <p class="text-gray-400 text-sm">info@happysst.com · +213 XX XXX XXXX · ولاية غليزان</p>
+
+        <div class="border-t border-gray-800 pt-6 text-center">
+          <p class="text-gray-500 text-xs">© 2026 Happy SST. جميع الحقوق محفوظة.</p>
         </div>
       </div>
-      <div class="border-t border-gray-800 pt-6 text-center"><p class="text-gray-500 text-xs">© 2026 Happy SST. جميع الحقوق محفوظة.</p></div>
-    </div>
-   </footer>
+    </footer>
   </div>
 
   <script>
-    // Mobile menu toggle
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      mobileMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
-    }
+    // Simple interactions: mobile menu and reveal on scroll
+    (function(){
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if(mobileBtn && mobileMenu){
+        mobileBtn.addEventListener('click',()=>mobileMenu.classList.toggle('hidden'));
+        mobileMenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mobileMenu.classList.add('hidden')));
+      }
 
-    // Intersection observer for simple scroll animations
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
-    }, {threshold: 0.1, rootMargin: '0px 0px -50px 0px'});
-    document.querySelectorAll('.section-animate').forEach(el => observer.observe(el));
+      const observer = new IntersectionObserver((entries)=>{
+        entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add('visible'); });
+      },{threshold:0.1});
+      document.querySelectorAll('.section-animate').forEach(el=>observer.observe(el));
 
-    // Smooth scroll for anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        if (href && href.startsWith('#')) {
-          const target = document.querySelector(href);
-          if (target) {
-            e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'});
-          }
-        }
-      });
-    });
-
-    // Minimal Elements SDK integration (optional)
-    try {
-      if (window.elementSdk && window.elementSdk.init) {
-        window.elementSdk.init({
-          defaultConfig: { about_title: 'شركة Happy SST', primary_color: '#FF6600', font_family: 'Tajawal', font_size: 16 },
-          onConfigChange: (config) => {
-            const aboutTitleEl = document.getElementById('about-title');
-            if (aboutTitleEl && config.about_title) aboutTitleEl.innerHTML = config.about_title.replace('Happy SST','<span class="gradient-text">Happy SST</span>');
-            if (config.font_family) document.body.style.fontFamily = config.font_family + ', Tajawal, sans-serif';
+      // Smooth scroll for same-page anchors
+      document.querySelectorAll('a[href^="#"]').forEach(anchor=>{
+        anchor.addEventListener('click',function(e){
+          const href = this.getAttribute('href');
+          if(href && href.startsWith('#')){
+            const target = document.querySelector(href);
+            if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
           }
         });
-      }
-    } catch (e) { console.warn('Element SDK init failed', e); }
+      });
+    })();
   </script>
- </body>
+</body>
 </html>
